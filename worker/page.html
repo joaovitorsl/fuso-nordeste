@@ -875,9 +875,9 @@ $('#now-btn').addEventListener('click',()=>{
    cada um; a base é o turno escolar da manhã mais cedo dos cinco estados (7h, na rede estadual do
    RN), o pico de trânsito da manhã (7h–8h) e a alta das viagens entre 17h e 18h na pesquisa
    origem/destino do Recife (2018), e a jornada da CLT, com 1 a 2h de almoço (volta às 13h30).
-   A saída fica às 17h30, no meio desse pico. O pôr do sol de hoje freia sem legenda: o céu e o
+   A saída fica às 18h, no fim desse pico. O pôr do sol de hoje freia sem legenda: o céu e o
    "pôr às" ao lado já contam, e a legenda da saída não disputa espaço com ela. */
-const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1050,'Saída do trabalho']];
+const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1080,'Saída do trabalho']];
 const scenes=()=>[[sun.rise,'Amanhece'],...ROUTINE,[sun.set,'']];
 const sceneEl=$('#scene'),playBtn=$('#play'),seamEl=$('.seam'),simCta=$('#sim-cta');
 let story=null;
@@ -907,8 +907,7 @@ function runStory(){
     const now=performance.now(),dt=clamp(now-s.last,0,64)/1000;s.last=now;
     const end=sun.set+60,ramp=Math.min(1,.25+(clockMin-s.from)/15);
     clockMin=Math.min(end,clockMin+storySpeed(clockMin,end)*ramp*dt);renderHero();
-    // a cena mais próxima: em junho, o pôr de hoje fica a poucos minutos da saída do trabalho
-    // a cena mais próxima: em junho, o pôr de hoje fica a poucos minutos da saída do trabalho
+    // a legenda é a da cena com texto mais próxima, enquanto o relógio estiver a menos de 22 min dela
     const near=scenes().filter(([,t])=>t).reduce((a,b)=>Math.abs(clockMin-b[0])<Math.abs(clockMin-a[0])?b:a);
     setScene(Math.abs(clockMin-near[0])<22?near[1]:'');
     if(clockMin>=end){finishStory();return}
