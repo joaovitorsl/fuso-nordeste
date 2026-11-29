@@ -875,10 +875,9 @@ $('#now-btn').addEventListener('click',()=>{
    cada um; a base é o turno escolar da manhã mais cedo dos cinco estados (7h, na rede estadual do
    RN), o pico de trânsito da manhã (7h–8h) e a alta das viagens entre 17h e 18h na pesquisa
    origem/destino do Recife (2018), e a jornada da CLT, com 1 a 2h de almoço (volta às 13h30).
-   A saída fica às 18h, no fim desse pico. O pôr do sol de hoje freia sem legenda: o céu e o
-   "pôr às" ao lado já contam, e a legenda da saída não disputa espaço com ela. */
+   A saída fica às 18h, no fim desse pico, depois do pôr do sol de hoje na maior parte das cidades. */
 const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1080,'Saída do trabalho']];
-const scenes=()=>[[sun.rise,'Amanhece'],...ROUTINE,[sun.set,'']];
+const scenes=()=>[[sun.rise,'Amanhece'],...ROUTINE,[sun.set,'Hoje, o sol já se pôs']];
 const sceneEl=$('#scene'),playBtn=$('#play'),seamEl=$('.seam'),simCta=$('#sim-cta');
 let story=null;
 function playLabel(t,on){playBtn.querySelector('span').textContent=t;playBtn.setAttribute('aria-pressed',String(on))}
