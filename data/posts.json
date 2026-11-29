@@ -1,0 +1,19 @@
+{
+  "nota": "Posts do X exibidos na seção Vozes, em ordem aleatória a cada visita. Para incluir outro, acrescente {\"url\": \"link do post\"} e rode node scripts/build-posts.mjs, que preenche nome, autor, data e texto.",
+  "posts": [
+    {
+      "url": "https://x.com/pablohscarvalho/status/2125564030823620637",
+      "nome": "Pablo Carvalho",
+      "autor": "@pablohscarvalho",
+      "data": "2026-11-25",
+      "texto": "Eu não sei nem quem é o responsável por isso, mas RECIFE PRECISA SAIR DO HORÁRIO DE BRASÍLIA. Não está dando certo 8h da manhã o sol estar escaldante. Sair de casa as 6h30 e o sol não está ameno, não ta dando mais certo. Preferia muito que a gente estivesse -1h, seria melhor."
+    },
+    {
+      "url": "https://x.com/vinicius_gruen/status/2118152380189696479",
+      "nome": "Vinícius",
+      "autor": "@vinicius_gruen",
+      "data": "2026-11-05",
+      "texto": "Queria que surgisse um movimento sério pra levar isso pra frente e mudar o fuso horário aqui realmente. Pelo menos do RN até SE cairia muito bem a mudança.\nMas Sergipe é tão ligado à Bahia que diriam que é inviável; e não iam mudar o fuso todo da Bahia q tem território gigante"
+    }
+  ]
+}

@@ -10,9 +10,16 @@ const populacao=JSON.parse(await readFile('data/populacao.json','utf8')),estados
 if(Object.keys(populacao.populacao).length!==cidades.cidades.length)throw new Error('População não cobre todas as cidades.');
 change('/*POPULACAO*/{}',JSON.stringify(populacao.populacao));
 change('/*ESTADOS*/[]',JSON.stringify(estados.aneis));
+const horizontes=JSON.parse(await readFile('data/horizontes.json','utf8')).horizontes;
+if(cidades.cidades.some(c=>!horizontes[c[0]]))throw new Error('Horizonte não cobre todas as cidades.');
+change('/*HORIZONTES*/{}',JSON.stringify(horizontes));
 const videos=JSON.parse(await readFile('data/videos.json','utf8')).videos;
 for(const v of videos)if(!/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/?$/.test(v.url)||!/^@[\w.]+$/.test(v.autor))throw new Error('Vídeo inválido em data/videos.json: '+JSON.stringify(v));
 change('/*VIDEOS*/[]',JSON.stringify(videos.map(v=>({url:v.url.replace(/\/?$/,'/'),autor:v.autor}))));
+const posts=JSON.parse(await readFile('data/posts.json','utf8')).posts;
+for(const p of posts)if(!/^https:\/\/x\.com\/\w{1,15}\/status\/\d+$/.test(p.url)||!/^@\w{1,15}$/.test(p.autor)||!/^\d{4}-\d{2}-\d{2}$/.test(p.data)||!p.nome||!p.texto||p.texto.length>1200)throw new Error('Post incompleto em data/posts.json (rode node scripts/build-posts.mjs): '+p.url);
+// "<" escapado: o texto de um post não pode fechar o <script> em que está embutido
+change('/*POSTS*/[]',JSON.stringify(posts.map(({url,nome,autor,data,texto})=>({url,nome,autor,data,texto}))).replace(/</g,'\u003c'));
 const history=JSON.parse(await readFile('data/history.json','utf8'));
 if(!Array.isArray(history.pontos)||!history.pontos.length)throw new Error('Não há medições verificadas para publicar.');
 const latest=history.pontos.at(-1);
