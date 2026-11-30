@@ -1,8 +1,21 @@
 {
   "nota": "Vídeos exibidos na seção Vozes. Para incluir outro, acrescente {\"url\": link do reel ou post do Instagram, \"autor\": @perfil}. A ordem aqui é a ordem na página.",
   "videos": [
-    { "url": "https://www.instagram.com/reel/DffVISBhZKV/", "autor": "@chartmaps" },
-    { "url": "https://www.instagram.com/reel/DgNNSQqRijc/", "autor": "@jefterporto" },
-    { "url": "https://www.instagram.com/reel/DgQU2y_SVB4/", "autor": "@gibranyasser" }
+    {
+      "url": "https://www.instagram.com/reel/DffVISBhZKV/",
+      "autor": "@chartmaps"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgNNSQqRijc/",
+      "autor": "@jefterporto"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgQU2y_SVB4/",
+      "autor": "@gibranyasser"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgWNHgHtnAX/",
+      "autor": "@jvitor.sl"
+    }
   ]
 }

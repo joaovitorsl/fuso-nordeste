@@ -1,19 +1,54 @@
 {
-  "nota": "Posts do X exibidos na seção Vozes, em ordem aleatória a cada visita. Para incluir outro, acrescente {\"url\": \"link do post\"} e rode node scripts/build-posts.mjs, que preenche nome, autor, data e texto.",
+  "nota": "Posts do X exibidos na seção Vozes, nesta ordem. Critério: apoiam a mudança dos cinco estados, sem exagero nos horários, sem palavrão nem provocação. O texto é o do post na íntegra; se for preciso cortar, o corte termina em reticências. Para incluir outro, acrescente {\"url\": \"link do post\"} e rode node scripts/build-posts.mjs, que preenche nome, autor, data e texto.",
   "posts": [
     {
-      "url": "https://x.com/pablohscarvalho/status/2125564030823620637",
-      "nome": "Pablo Carvalho",
-      "autor": "@pablohscarvalho",
+      "url": "https://x.com/eduardofeisan/status/2118043485303615718",
+      "nome": "Eduardo",
+      "autor": "@eduardofeisan",
+      "data": "2026-11-04",
+      "texto": "Meu sonho ter uma hora de sol a mais no final do dia. Sempre vou defender que o lado de cá do NE mude para o fuso de Noronha"
+    },
+    {
+      "url": "https://x.com/cxrlosmrqs/status/2126775922762346875",
+      "nome": "CG",
+      "autor": "@cxrlosmrqs",
+      "data": "2026-11-28",
+      "texto": "simplesmente bizarro aracaju estar no mesmo horário que montevidéu\n\nenquanto lá muito provavelmente vai ta acabando o tempo normal (19h) com o sol torando aqui são 17:30 e já vai escurecer\n\ndeviam adiantar uma hora de fuso no litoral nordestino."
+    },
+    {
+      "url": "https://x.com/calamidadeeee/status/2125992609688510970",
+      "nome": "Jane Calamidade",
+      "autor": "@calamidadeeee",
+      "data": "2026-11-26",
+      "texto": "a gente deveria tá era no fuso de Fernando de Noronha, meu parceiro, o cara se levanta 04h30 em Natal e já tá tudo claro"
+    },
+    {
+      "url": "https://x.com/danielluiz30/status/2125911654600749538",
+      "nome": "Daniel Luiz",
+      "autor": "@danielluiz30",
+      "data": "2026-11-26",
+      "texto": "De Aracaju a Natal, deveríamos estar no fuso de Noronha. Hoje aqui o sol nasceu às 04:55."
+    },
+    {
+      "url": "https://x.com/ianchucreza/status/2125679051176137063",
+      "nome": "ian the creator (15-4)",
+      "autor": "@ianchucreza",
       "data": "2026-11-25",
-      "texto": "Eu não sei nem quem é o responsável por isso, mas RECIFE PRECISA SAIR DO HORÁRIO DE BRASÍLIA. Não está dando certo 8h da manhã o sol estar escaldante. Sair de casa as 6h30 e o sol não está ameno, não ta dando mais certo. Preferia muito que a gente estivesse -1h, seria melhor."
+      "texto": "alagoas, sergipe, pernambuco, RN e paraiba precisam urgente adotar o fuso de fernando de noronha.\n\nngm merece chegar 18h e tá tudo escuro e além disso fechar cedo"
     },
     {
       "url": "https://x.com/vinicius_gruen/status/2118152380189696479",
       "nome": "Vinícius",
       "autor": "@vinicius_gruen",
       "data": "2026-11-05",
-      "texto": "Queria que surgisse um movimento sério pra levar isso pra frente e mudar o fuso horário aqui realmente. Pelo menos do RN até SE cairia muito bem a mudança.\nMas Sergipe é tão ligado à Bahia que diriam que é inviável; e não iam mudar o fuso todo da Bahia q tem território gigante"
+      "texto": "Queria que surgisse um movimento sério pra levar isso pra frente e mudar o fuso horário aqui realmente. Pelo menos do RN até SE cairia muito bem a mudança. …"
+    },
+    {
+      "url": "https://x.com/viioloncella/status/2125995289832210589",
+      "nome": "marcella",
+      "autor": "@viioloncella",
+      "data": "2026-11-26",
+      "texto": "olha galera, ideia legislativa pra gente adotar o fuso horário de fernando de noronha e o dia começar 1h mais cedo, conseguiríamos aproveitar melhor o sol 🙏 assinem!"
     }
   ]
 }

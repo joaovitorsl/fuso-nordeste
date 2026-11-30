@@ -1142,12 +1142,10 @@ function yearText(){
 
 /* ---------- Vozes ---------- */
 /* As listas vêm de data/videos.json e data/posts.json, embutidas no build. Os vídeos do Instagram
-   só carregam perto da tela; os posts do X são só texto, em ordem aleatória a cada visita. */
+   só carregam perto da tela; os posts do X são só texto, na ordem da curadoria. */
 const VIDEOS=/*VIDEOS*/[],POSTS=/*POSTS*/[];
 if(POSTS.length){
-  const list=POSTS.slice();
-  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
-  $('#posts').replaceChildren(...list.map(p=>{
+  $('#posts').replaceChildren(...POSTS.map(p=>{
     const card=document.createElement('figure'),head=document.createElement('header'),name=document.createElement('b'),text=document.createElement('p'),link=document.createElement('a');
     card.className='post';name.textContent=p.nome;
     const [y,m,d]=p.data.split('-').map(Number);
