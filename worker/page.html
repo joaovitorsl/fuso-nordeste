@@ -227,6 +227,8 @@ button{font:inherit;color:inherit}
   .sides{gap:0 16px}
   .seam.ended .play{padding:11px 14px}
   .seam.ended .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* no céu estreito os botões cobririam o sol: o JS leva a emenda para baixo do relógio */
+  .hero-bottom .seam{justify-content:center;margin-top:6px;animation:none}
 }
 
 /* ---------- Movimento ---------- */
@@ -400,7 +402,7 @@ footer p{margin:0}
   <a class="brand" href="#topo">uma hora <span>para viver</span></a>
   <div class="bar-count" role="status" aria-live="off"><i class="pulse"></i><b id="bar-count">—</b><span class="of">de 20.000 apoios</span></div>
   <button class="bell" id="bell" type="button" aria-pressed="false" aria-label="Avisar quando entrar um apoio novo" title="Avisar quando entrar um apoio novo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13.5h13L15 10.7V7.5a5 5 0 0 0-5-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 15.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  <a class="bar-cta" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em apoiar" data-goatcounter-no-session="1">Apoiar <span aria-hidden="true">↗</span></a>
+  <a class="bar-cta" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Assinar <span aria-hidden="true">↗</span></a>
   <span class="bar-progress" aria-hidden="true"><span id="bar-fill"></span></span>
 </header>
 
@@ -435,7 +437,7 @@ footer p{margin:0}
   </div>
 
   <div class="seam"><button type="button" class="play" id="play" aria-pressed="false"><i aria-hidden="true"></i><span>Veja como seria</span></button>
-    <a class="sim-cta" id="sim-cta" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em apoiar" data-goatcounter-no-session="1" hidden>Apoiar no e-Cidadania <span aria-hidden="true">↗</span></a>
+    <a class="sim-cta" id="sim-cta" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1" hidden>Assinar no e-Cidadania <span aria-hidden="true">↗</span></a>
   </div>
 
   <div class="hero-bottom wrap">
@@ -521,8 +523,8 @@ footer p{margin:0}
           <div><dt>Prazo</dt><dd id="days-left">—</dd></div>
           <div><dt>Ritmo necessário</dt><dd id="need">—</dd></div>
         </dl>
-        <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em apoiar" data-goatcounter-no-session="1">Ler e apoiar no e-Cidadania <span aria-hidden="true">↗</span></a>
-        <p class="login-note">Para apoiar, o Senado pede login com a conta gov.br.</p>
+        <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Ler e assinar no e-Cidadania <span aria-hidden="true">↗</span></a>
+        <p class="login-note">Para assinar, o Senado pede login com a conta gov.br.</p>
         <div class="dots-foot">
           <span class="live" id="live-line">Consultando o Senado…</span>
           <button class="link" id="refresh" type="button">Atualizar</button>
@@ -555,7 +557,7 @@ footer p{margin:0}
 <section class="sec" id="perguntas" aria-labelledby="faq-title">
   <div class="wrap">
     <p class="kicker reveal">Perguntas</p>
-    <h2 class="h-l reveal" id="faq-title">Antes de apoiar, ou não.</h2>
+    <h2 class="h-l reveal" id="faq-title">Antes de assinar, ou não.</h2>
     <div class="faq">
       <details><summary>A mudança já vale?</summary><p>Ainda não. É uma ideia legislativa: <strong>com 20 mil apoios no prazo</strong>, ela vai para a Comissão de Direitos Humanos e Legislação Participativa do Senado, que decide se vira projeto de lei. Qualquer senador ou deputado também pode adotá-la antes disso, com qualquer número de apoios.</p><p><strong>Mudar o fuso é simples na lei:</strong> basta uma lei federal ordinária, sem emenda à Constituição.</p></details>
       <details><summary>É horário de verão?</summary><p><strong>Não.</strong> O horário de verão valia só alguns meses e obrigava a adiantar e atrasar o relógio todo ano. A proposta muda o fuso de uma vez: o relógio seria adiantado uma única vez e ficaria assim o ano inteiro.</p><p>Nos outros estados, nada muda.</p></details>
@@ -571,14 +573,14 @@ footer p{margin:0}
       <details><summary>Alguém já estudou isso?</summary><p><strong>Sim, e a conclusão foi favorável.</strong> Em 2005, um <a href="https://www12.senado.leg.br/publicacoes/estudos-legislativos/tipos-de-estudos/textos-para-discussao/td-19-o-setor-eletrico-e-o-horario-de-verao" target="_blank" rel="noopener noreferrer">estudo da Consultoria Legislativa do Senado</a> (Edmundo Montalvão, Texto para Discussão nº 19) concluiu que RN, PB, PE, AL e SE “podem ser mudados para GMT−2 sem transtornos para a população”, como alternativa ao horário de verão.</p><p>O critério do autor era que o sol continuasse nascendo antes das 7h, e a análise usou as capitais. O texto é de responsabilidade do autor e não é uma posição do Senado.</p></details>
       <details><summary>Por que a minha cidade dá horários diferentes da capital?</summary><p>O sol nasce mais tarde quanto mais a oeste. Entre o Recife e Petrolina, a diferença passa de 20 minutos. A página calcula cada uma das 751 sedes municipais dos cinco estados, com as coordenadas da base de localidades do IBGE (2022). O horário é o da sede; em outras partes do município ele pode variar alguns minutos. Fernando de Noronha, que já usa UTC−2, fica de fora.</p><p>A paisagem do topo é meramente ilustrativa.</p></details>
     </div>
-    <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em apoiar" data-goatcounter-no-session="1">Ler e apoiar no e-Cidadania <span aria-hidden="true">↗</span></a>
+    <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Ler e assinar no e-Cidadania <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">
   <p>Projeto independente, sem vínculo com o Senado Federal.</p>
-  <p>Serviços externos recebem seu endereço IP: <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a> para consultar a contagem do Senado; Instagram para os vídeos; e <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> para medir visitas e cliques em apoiar, sem cookies de rastreamento.</p>
+  <p>Serviços externos recebem seu endereço IP: <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a> para consultar a contagem do Senado; Instagram para os vídeos; e <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> para medir visitas e cliques em “Assinar”, sem cookies de rastreamento.</p>
   <p>Fontes: <a href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer">e-Cidadania</a> · <a href="https://www.gov.br/observatorio/pt-br/assuntos/areas-de-atuacao/tempo-e-frequencia/brasil" target="_blank" rel="noopener noreferrer">Observatório Nacional</a> · <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/27385-localidades.html" target="_blank" rel="noopener noreferrer">IBGE</a> · <a href="https://github.com/mourner/suncalc" target="_blank" rel="noopener noreferrer">SunCalc</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">relevo SRTM</a></p>
 </div></footer>
 
@@ -879,6 +881,10 @@ $('#now-btn').addEventListener('click',()=>{
 const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1080,'Saída do trabalho']];
 const scenes=()=>[[sun.rise,'Amanhece'],...ROUTINE,[sun.set,'Hoje, o sol já se pôs']];
 const sceneEl=$('#scene'),playBtn=$('#play'),seamEl=$('.seam'),simCta=$('#sim-cta');
+// no celular o play e o convite ficam embaixo do relógio, e não no céu, onde cobririam o sol
+const narrowSky=matchMedia('(max-width:640px)'),heroBottom=$('.hero-bottom');
+const placeSeam=()=>narrowSky.matches?sceneEl.after(seamEl):heroBottom.before(seamEl);
+placeSeam();narrowSky.addEventListener('change',placeSeam);
 let story=null;
 function playLabel(t,on){playBtn.querySelector('span').textContent=t;playBtn.setAttribute('aria-pressed',String(on))}
 function setScene(text){
@@ -964,7 +970,7 @@ $('#share').addEventListener('click',async()=>{
   // a mensagem leva o dado da cidade escolhida: o pôr do sol de hoje, no relógio atual e com UTC−2
   const t=SunCalc.getTimes(new Date(todayBase()+12*36e5),place.lat,place.lon),set=toLocal(t.sunset);
   const url=location.origin+location.pathname+'?cidade='+place.code;
-  const text='Em '+place.name+', hoje o sol se põe às '+hhmm(set)+'. Com UTC−2, seria às '+hhmm(set+60)+'. Uma ideia no Senado propõe essa mudança para RN, PB, PE, AL e SE. Veja o céu da sua cidade e apoie:';
+  const text='Em '+place.name+', hoje o sol se põe às '+hhmm(set)+'. Com UTC−2, seria às '+hhmm(set+60)+'. Uma ideia no Senado propõe essa mudança para RN, PB, PE, AL e SE. Veja o céu da sua cidade e assine:';
   if(navigator.share){try{await navigator.share({title:'Uma hora para viver',text,url})}catch(e){}return}
   window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
 });
