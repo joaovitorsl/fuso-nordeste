@@ -879,7 +879,16 @@ $('#now-btn').addEventListener('click',()=>{
    origem/destino do Recife (2018), e a jornada da CLT, com 1 a 2h de almoço (volta às 13h30).
    A saída fica às 18h, no fim desse pico, depois do pôr do sol de hoje na maior parte das cidades. */
 const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1080,'Saída do trabalho']];
-const scenes=()=>[[sun.rise,'Amanhece'],...ROUTINE,[sun.set,'Hoje, o sol já se pôs']];
+// o nascer e o pôr aparecem nos dois fusos; o pôr com UTC−2 é o fim (finishStory).
+// O terceiro texto é a forma curta, usada quando a cena cai junto de uma da rotina.
+const sunScenes=()=>[[sun.rise,'Hoje, o sol nasce','hoje, o sol nasce'],[sun.rise+60,'Com UTC−2, o sol nasce 1 hora mais tarde','com UTC−2, o sol nasce'],[sun.set,'Hoje, o sol já se pôs','hoje, o sol já se pôs']];
+// cena da rotina a menos de 15 min do sol (no oeste, o nascer com UTC−2 chega a 6h58, perto da
+// entrada na escola) vira uma legenda só, curta para caber numa linha, em vez de trocar num piscar
+const scenes=()=>{
+  const out=ROUTINE.map(r=>[...r]);
+  sunScenes().forEach(([m,text,short])=>{const r=out.find(o=>Math.abs(o[0]-m)<15);if(r)r[1]+=': '+short;else out.push([m,text])});
+  return out.sort((a,b)=>a[0]-b[0]);
+};
 const sceneEl=$('#scene'),playBtn=$('#play'),seamEl=$('.seam'),simCta=$('#sim-cta');
 // no celular o play e o convite ficam embaixo do relógio, e não no céu, onde cobririam o sol
 const narrowSky=matchMedia('(max-width:640px)'),heroBottom=$('.hero-bottom');
