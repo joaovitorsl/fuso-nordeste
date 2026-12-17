@@ -25,6 +25,8 @@ jobs:
           node-version: '22'
       - name: Verificar consulta e alternativa salva
         run: node scripts/test-live.mjs
+      - name: Verificar a medição por anúncio
+        run: node scripts/test-goatcounter.mjs
       - name: Consultar a contagem oficial
         id: collect
         continue-on-error: true

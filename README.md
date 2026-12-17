@@ -13,10 +13,32 @@ Painel independente para acompanhar a ideia legislativa de UTC−2 em RN, PB, PE
 - A automação do GitHub consulta o Senado aproximadamente a cada 10 minutos, sujeita a atrasos e indisponibilidade. Se a conexão direta falhar, tenta pelo serviço independente cors.dev. Ela registra mudanças e, quando o valor permanece igual, registra uma medição pelo menos a cada hora em que for executada.
 - O histórico gravado pela automação começou em 26/11/2026 e serve de valor de reserva quando a leitura ao vivo falha; ele não é exibido como gráfico, porque o agendamento do GitHub atrasa e não acompanharia o contador ao vivo. Nenhum apoiador é identificado.
 - A contagem no site consulta a página pública do Senado através do serviço independente [cors.dev](https://cors.dev/docs) a cada minuto enquanto a página estiver aberta. O serviço recebe o endereço de internet de quem acessa e a URL pública consultada; nenhuma credencial é enviada. Se a consulta falhar, o site informa a falha e usa o último valor salvo quando necessário, sem apresentá-lo como atual.
-- O [GoatCounter](https://www.goatcounter.com/help/privacy) mede visualizações e cliques nos botões “Assinar”, sem cookies de rastreamento. O serviço recebe dados técnicos, incluindo o endereço IP. A página usa um caminho comum nas estatísticas, inclusive nos links com cidade; cliques em “Assinar” não confirmam que o apoio foi concluído no Senado. O serviço não conta acessos locais por padrão e bloqueadores podem impedir a medição.
+- O [GoatCounter](https://www.goatcounter.com/help/privacy) mede visitas e cliques nos botões “Assinar” sem cookies de rastreamento. O serviço recebe dados técnicos, incluindo o endereço IP. A cidade escolhida não divide as estatísticas. O serviço ignora acessos locais por padrão e bloqueadores podem impedir a medição.
 - O mapa de luz responde ao mouse e ao teclado (setas, Shift+setas, Home, End) e tem uma tabela equivalente. Quem pede menos movimento no sistema vê tudo sem animação.
 
+## Como comparar anúncios no GoatCounter
+
+Use um endereço diferente no campo de destino de cada anúncio. Os dois Reels podem usar estes links.
+
+- [Reel do simulador](https://umahoraparaviver.com.br/?anuncio=ig-simulador-01)
+- [Reel com o passo a passo](https://umahoraparaviver.com.br/?anuncio=ig-passo-a-passo-01)
+
+Para uma nova rodada, troque `01` por `02`. Use um código público de até 64 caracteres, começando por letra ou número, com letras sem acento, números, hífens ou sublinhados. Nunca inclua dados de pessoas. Para abrir em uma cidade, acrescente, por exemplo, `&cidade=2504009`. O botão “Mandar para alguém” compartilha só a cidade, sem atribuir o acesso de quem recebeu a mensagem ao anúncio.
+
+No [painel](https://umahoraparaviver.goatcounter.com/), escolha o período e filtre **Pages** pelo código, por exemplo `ig-simulador-01`. É nessa seção que aparecem as duas contagens. A seção **Campaigns** continua mostrando as campanhas identificadas pelo próprio GoatCounter.
+
+| Linha | O que o GoatCounter conta |
+| --- | --- |
+| `/?anuncio=ig-simulador-01` | Sessões que abriram o link |
+| `assinar/ig-simulador-01` | Sessões que clicaram em pelo menos um dos quatro botões “Assinar” |
+
+Divida a segunda contagem pela primeira para estimar a proporção de visitas com clique. O total do painel soma visitas e eventos. Mantenha **Settings → Data collection → Sessions** ativado. O [GoatCounter](https://www.goatcounter.com/help/sessions) agrupa repetições por caminho e sessão por até oito horas. Uma pessoa pode aparecer em mais de uma sessão ou em anúncios diferentes. Só o Senado confirma apoios e a medição por anúncio começa após a publicação.
+
+O código `anuncio` tem prioridade. Sem ele, a página usa `ad_id` ou, na falta dele, combina `utm_source`, o código da campanha (`utm_campaign`, `campaign` ou `utm_id`) e `utm_content` quando disponíveis. Para distinguir dois vídeos na mesma campanha, informe um `anuncio` diferente em cada link. Uma origem como `utm_source=ig` ou um identificador de clique como `fbclid` por si só não identifica o anúncio. Sem código de anúncio ou campanha, continuam valendo as linhas históricas `/` e `apoiar`, esta última com todos os cliques, inclusive repetições.
+
 ## Desenvolvimento
+
+Para testar a contagem do Senado e a integração com o GoatCounter sem enviar dados, rode `node scripts/test-live.mjs` e `node scripts/test-goatcounter.mjs`.
 
 Requer Node.js 20 ou mais recente; não há dependências para instalar. Para criar o site estático localmente:
 

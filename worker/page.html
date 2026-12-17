@@ -580,7 +580,7 @@ footer p{margin:0}
 
 <footer><div class="wrap">
   <p>Projeto independente, sem vínculo com o Senado Federal.</p>
-  <p>Serviços externos recebem seu endereço IP: <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a> para consultar a contagem do Senado; Instagram para os vídeos; e <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> para medir visitas e cliques em “Assinar”, sem cookies de rastreamento.</p>
+  <p>Para consultar a contagem do Senado, usamos o <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a>. O Instagram exibe os vídeos e o <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> mede visitas e cliques em “Assinar” por campanha, sem cookies de rastreamento. Esses serviços recebem seu endereço IP.</p>
   <p>Fontes: <a href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer">e-Cidadania</a> · <a href="https://www.gov.br/observatorio/pt-br/assuntos/areas-de-atuacao/tempo-e-frequencia/brasil" target="_blank" rel="noopener noreferrer">Observatório Nacional</a> · <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/27385-localidades.html" target="_blank" rel="noopener noreferrer">IBGE</a> · <a href="https://github.com/mourner/suncalc" target="_blank" rel="noopener noreferrer">SunCalc</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">relevo SRTM</a></p>
 </div></footer>
 
@@ -1376,6 +1376,30 @@ drawStars();
 update();
 })();
 </script>
-<script data-goatcounter="https://umahoraparaviver.goatcounter.com/count" data-goatcounter-settings='{"path":"/"}' async src="https://gc.zgo.at/count.js"></script>
+<script id="medicao">
+(()=>{
+  // Um caminho por anúncio permite ao GoatCounter contar cada sessão uma vez
+  // na entrada e outra no primeiro clique, mesmo que a pessoa troque de cidade.
+  const params=new URLSearchParams(location.search);
+  function code(key){
+    const value=params.get(key)||'';
+    return /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value)?value:'';
+  }
+  const campaign=code('utm_campaign')||code('campaign')||code('utm_id');
+  const ad=code('anuncio')||code('ad_id')||
+    (campaign && [code('utm_source'),campaign,code('utm_content')].filter(Boolean).join('.'));
+
+  window.goatcounter={path:'/'};
+  if(!ad)return;
+  window.goatcounter.path='/?anuncio='+ad;
+  window.goatcounter.title='Visitas · '+ad;
+  for(const link of document.querySelectorAll('[data-goatcounter-click="apoiar"]')){
+    link.dataset.goatcounterClick='assinar/'+ad;
+    link.dataset.goatcounterTitle='Assinar · '+ad;
+    delete link.dataset.goatcounterNoSession;
+  }
+})();
+</script>
+<script data-goatcounter="https://umahoraparaviver.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
