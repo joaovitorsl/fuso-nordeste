@@ -27,6 +27,8 @@ await mkdir('public/data',{recursive:true});
 await writeFile('public/index.html',html,'utf8');
 await copyFile('data/history.json','public/data/history.json');
 await writeFile('public/data/current.json',JSON.stringify({apoios:latest.count,consultadoEm:new Date(latest.observed_at*1000).toISOString(),historicoDisponivel:true})+'\n','utf8');
+// og.jpg vai nas prévias (o WhatsApp pede menos de 600 KB); og.png fica para links antigos
+await copyFile('worker/og.jpg','public/og.jpg');
 await copyFile('worker/og.png','public/og.png');
 for(const name of ['favicon.ico','favicon.svg','favicon-192.png','apple-touch-icon.png'])await copyFile('worker/'+name,'public/'+name);
 // para os buscadores: o endereço canônico e a única página do site

@@ -6,13 +6,14 @@
 <title>Uma hora para viver · UTC−2 para RN, PB, PE, AL e SE</title>
 <meta name="description" content="A ideia de adiantar em uma hora o relógio de RN, PB, PE, AL e SE: os apoios no Senado, ao vivo, e o que muda no nascer e no pôr do sol.">
 <meta property="og:title" content="Uma hora para viver · mais luz no fim do dia">
-<meta property="og:description" content="Apoios ao vivo à ideia do fuso UTC−2 no e-Cidadania e o céu de cada cidade com o relógio novo.">
+<meta property="og:description" content="Uma ideia no Senado propõe adiantar em uma hora o relógio de RN, PB, PE, AL e SE. Precisa de 20 mil apoios até 11 de março. Veja o céu da sua cidade.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Uma hora para viver">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Uma hora para viver","alternateName":["Uma Hora para Viver","umahoraparaviver.com.br"],"url":"https://umahoraparaviver.com.br/"}</script>
 <link rel="canonical" href="https://umahoraparaviver.com.br/">
 <meta property="og:url" content="https://umahoraparaviver.com.br/">
-<meta property="og:image" content="https://umahoraparaviver.com.br/og.png">
+<meta property="og:image" content="https://umahoraparaviver.com.br/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="O mesmo relógio, 18:27: noite com o horário de hoje e pôr do sol com UTC−2.">
@@ -69,6 +70,7 @@ button{font:inherit;color:inherit}
 .bar-count{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
 .bar-count b{font-weight:700;font-variant-numeric:tabular-nums}
 .bar-count .of{color:var(--ink-3)}
+.bar-count .of-short{display:none}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}
 [data-live=live] .pulse{background:var(--good);box-shadow:0 0 0 0 rgb(95 211 138 / .6);animation:pulse 2.4s infinite}
 [data-live=saved] .pulse{background:var(--warn)}
@@ -78,7 +80,8 @@ button{font:inherit;color:inherit}
 .bar-cta:hover{background:#ffd54a}
 .bar-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgb(255 255 255 / .05)}
 .bar-progress span{display:block;height:100%;width:0;background:var(--glow);box-shadow:0 0 8px var(--glow);transition:width .8s ease}
-@media (max-width:520px){.brand{display:flex;flex-direction:column;font-size:19px;line-height:.86;letter-spacing:.02em}.bar-count .of{display:none}.bar{gap:10px}}
+@media (max-width:520px){.brand{display:flex;flex-direction:column;font-size:19px;line-height:.86;letter-spacing:.02em}.bar-count .of-long{display:none}.bar-count .of-short{display:inline}.bar{gap:10px}}
+@media (max-width:359px){.bar-count .of{display:none}}
 .bar-cta{animation:cta-glow 4s ease-in-out infinite}
 @keyframes cta-glow{0%,100%{box-shadow:0 0 0 0 rgb(245 193 22 / 0)}50%{box-shadow:0 0 22px 2px rgb(245 193 22 / .35)}}
 .bar-count{position:relative}
@@ -92,6 +95,9 @@ button{font:inherit;color:inherit}
 .bell svg{width:17px;height:17px;transform-origin:50% 10%}
 .bell[aria-pressed=true]{color:#121212;background:var(--glow);border-color:var(--glow)}
 .bell.ring svg{animation:ring .9s ease}
+.bell[hidden]{display:none}
+/* no celular o navegador não entrega o aviso fora de um app instalado: o sino prometeria e não avisaria */
+@media (pointer:coarse){.bell{display:none}}
 @keyframes ring{0%,100%{transform:none}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 .toast{position:fixed;left:50%;width:max-content;bottom:max(20px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:13px 18px 13px 14px;border-radius:999px;background:rgb(18 21 34 / .82);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgb(245 193 22 / .35);box-shadow:0 18px 50px rgb(0 0 0 / .5),0 0 30px rgb(245 193 22 / .15);font-size:15px;transform:translate(-50%,0);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .toast[hidden]{display:flex;opacity:0;transform:translate(-50%,24px);pointer-events:none;visibility:hidden;transition:opacity .35s ease,transform .45s ease,visibility 0s .45s}
@@ -400,7 +406,7 @@ footer p{margin:0}
 <body>
 <header class="bar" id="bar" data-live="">
   <a class="brand" href="#topo">uma hora <span>para viver</span></a>
-  <div class="bar-count" role="status" aria-live="off"><i class="pulse"></i><b id="bar-count">—</b><span class="of">de 20.000 apoios</span></div>
+  <div class="bar-count" role="status" aria-live="off"><i class="pulse"></i><b id="bar-count">—</b><span class="of"><span class="of-long">de 20.000 apoios</span><span class="of-short">de 20 mil</span></span></div>
   <button class="bell" id="bell" type="button" aria-pressed="false" aria-label="Avisar quando entrar um apoio novo" title="Avisar quando entrar um apoio novo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13.5h13L15 10.7V7.5a5 5 0 0 0-5-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 15.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <a class="bar-cta" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Assinar <span aria-hidden="true">↗</span></a>
   <span class="bar-progress" aria-hidden="true"><span id="bar-fill"></span></span>
@@ -524,7 +530,7 @@ footer p{margin:0}
           <div><dt>Ritmo necessário</dt><dd id="need">—</dd></div>
         </dl>
         <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Ler e assinar no e-Cidadania <span aria-hidden="true">↗</span></a>
-        <p class="login-note">Para assinar, o Senado pede login com a conta gov.br.</p>
+        <p class="login-note">Abre a página oficial do Senado. Toque em <b>Apoiar esta ideia</b>, confirme e entre com a conta gov.br. Se depois do login o botão ainda aparecer, toque de novo e confirme. Só vale quando aparecer “O seu apoio foi registrado com sucesso!”.</p>
         <div class="dots-foot">
           <span class="live" id="live-line">Consultando o Senado…</span>
           <button class="link" id="refresh" type="button">Atualizar</button>
@@ -537,7 +543,7 @@ footer p{margin:0}
         <h3 id="before-title">Ideias parecidas no e-Cidadania</h3>
         <p>Desde 2018, sete ideias parecidas passaram pelo portal. Somadas, tiveram 48 apoios. Todas expiraram.</p>
         <p class="push">Esta já tem <span id="push-n">—</span>. Se não chegar a 20.000 até 11 de março, expira também. Ela só vai longe se cada pessoa trouxer mais uma.</p>
-        <button class="share" id="share" type="button">Mandar para alguém <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4l6 6-6 6M17 10H8a5 5 0 0 0-5 5v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="share" id="share" type="button" data-goatcounter-click="compartilhar" data-goatcounter-title="Cliques em mandar para alguém" data-goatcounter-no-session="1">Mandar para alguém <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4l6 6-6 6M17 10H8a5 5 0 0 0-5 5v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <ol class="ideas" id="ideas">
         <li><a href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=114844" target="_blank" rel="noopener noreferrer">Fuso UTC−2 para AL, PE, PB e RN</a><small>nov. 2018–mar. 2019 · encerrada</small><span class="track"><i data-n="13"></i></span><b class="num">13</b></li>
@@ -574,13 +580,14 @@ footer p{margin:0}
       <details><summary>Por que a minha cidade dá horários diferentes da capital?</summary><p>O sol nasce mais tarde quanto mais a oeste. Entre o Recife e Petrolina, a diferença passa de 20 minutos. A página calcula cada uma das 751 sedes municipais dos cinco estados, com as coordenadas da base de localidades do IBGE (2022). O horário é o da sede; em outras partes do município ele pode variar alguns minutos. Fernando de Noronha, que já usa UTC−2, fica de fora.</p><p>A paisagem do topo é meramente ilustrativa.</p></details>
     </div>
     <a class="cta reveal" href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer" data-goatcounter-click="apoiar" data-goatcounter-title="Cliques em assinar" data-goatcounter-no-session="1">Ler e assinar no e-Cidadania <span aria-hidden="true">↗</span></a>
+    <p class="login-note">Abre a página oficial do Senado. Toque em <b>Apoiar esta ideia</b>, confirme e entre com a conta gov.br. Se depois do login o botão ainda aparecer, toque de novo e confirme. Só vale quando aparecer “O seu apoio foi registrado com sucesso!”.</p>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">
   <p>Projeto independente, sem vínculo com o Senado Federal.</p>
-  <p>Para consultar a contagem do Senado, usamos o <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a>. O Instagram exibe os vídeos e o <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> mede visitas e cliques em “Assinar” por campanha, sem cookies de rastreamento. Esses serviços recebem seu endereço IP.</p>
+  <p>Para consultar a contagem do Senado, usamos o <a href="https://cors.dev/docs" target="_blank" rel="noopener noreferrer">cors.dev</a>. O Instagram exibe os vídeos e o <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> mede visitas e cliques em “Assinar” e “Mandar para alguém” por campanha, sem cookies de rastreamento. Esses serviços recebem seu endereço IP.</p>
   <p>Fontes: <a href="https://www12.senado.leg.br/ecidadania/visualizacaoideia?id=258092" target="_blank" rel="noopener noreferrer">e-Cidadania</a> · <a href="https://www.gov.br/observatorio/pt-br/assuntos/areas-de-atuacao/tempo-e-frequencia/brasil" target="_blank" rel="noopener noreferrer">Observatório Nacional</a> · <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/27385-localidades.html" target="_blank" rel="noopener noreferrer">IBGE</a> · <a href="https://github.com/mourner/suncalc" target="_blank" rel="noopener noreferrer">SunCalc</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">relevo SRTM</a></p>
 </div></footer>
 
@@ -881,7 +888,7 @@ $('#now-btn').addEventListener('click',()=>{
 const ROUTINE=[[420,'Entrada na escola'],[480,'Início do expediente'],[720,'Almoço'],[810,'Volta do almoço'],[1080,'Saída do trabalho']];
 // o nascer e o pôr aparecem nos dois fusos; o pôr com UTC−2 é o fim (finishStory).
 // O terceiro texto é a forma curta, usada quando a cena cai junto de uma da rotina.
-const sunScenes=()=>[[sun.rise,'Hoje, o sol nasce','hoje, o sol nasce'],[sun.rise+60,'Com UTC−2, o sol nasce 1 hora mais tarde','com UTC−2, o sol nasce'],[sun.set,'Hoje, o sol já se pôs','hoje, o sol já se pôs']];
+const sunScenes=()=>[[sun.rise,'Hoje, o sol nasce','hoje, o sol nasce'],[sun.rise+60,'Com UTC−2, o sol nasce 1 hora mais tarde','com UTC−2, o sol nasce'],[sun.set,'Hoje, o sol se põe','hoje, o sol se põe']];
 // cena da rotina a menos de 15 min do sol (no oeste, o nascer com UTC−2 chega a 6h58, perto da
 // entrada na escola) vira uma legenda só, curta para caber numa linha, em vez de trocar num piscar
 const scenes=()=>{
@@ -978,7 +985,8 @@ function drawIdeas(n){
 $('#share').addEventListener('click',async()=>{
   // a mensagem leva o dado da cidade escolhida: o pôr do sol de hoje, no relógio atual e com UTC−2
   const t=SunCalc.getTimes(new Date(todayBase()+12*36e5),place.lat,place.lon),set=toLocal(t.sunset);
-  const url=location.origin+location.pathname+'?cidade='+place.code;
+  // via=mandar conta as visitas que chegam por mensagem, sem herdar o anúncio de quem mandou
+  const url=location.origin+location.pathname+'?cidade='+place.code+'&via=mandar';
   const text='Em '+place.name+', hoje o sol se põe às '+hhmm(set)+'. Com UTC−2, seria às '+hhmm(set+60)+'. Uma ideia no Senado propõe essa mudança para RN, PB, PE, AL e SE. Veja o céu da sua cidade e assine:';
   if(navigator.share){try{await navigator.share({title:'Uma hora para viver',text,url})}catch(e){}return}
   window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
@@ -1047,6 +1055,7 @@ function announce(amount,total){
   if(notifyOn){try{new Notification('Uma hora para viver',{body:'+'+label+' · agora são '+nf(total)+' de 20.000',tag:'apoios'})}catch(e){}}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){unseen=0;document.title=baseTitle}});
+if(!('Notification' in window))bell.hidden=true;
 bell.addEventListener('click',async()=>{
   if(notifyOn){notifyOn=false;bell.setAttribute('aria-pressed','false');try{localStorage.setItem('avisos','0')}catch(e){}showToast(['Avisos do navegador desligados.']);return}
   if(!('Notification' in window)){showToast(['Este navegador não mostra notificações. Os avisos de apoio novo aparecem aqui na página.']);return}
@@ -1386,7 +1395,8 @@ update();
     return /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value)?value:'';
   }
   const campaign=code('utm_campaign')||code('campaign')||code('utm_id');
-  const ad=code('anuncio')||code('ad_id')||
+  // via= é o código dos links de pessoa para pessoa: "anuncio" apareceria para quem recebe
+  const ad=code('anuncio')||code('via')||code('ad_id')||
     (campaign && [code('utm_source'),campaign,code('utm_content')].filter(Boolean).join('.'));
 
   window.goatcounter={path:'/'};

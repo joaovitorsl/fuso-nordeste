@@ -56,8 +56,11 @@ checkAd('?utm_source=ig&utm_campaign=fuso&utm_content=video1', 'ig.fuso.video1')
 checkAd('?utm_source=ig&utm_campaign=fuso&utm_content=video2', 'ig.fuso.video2');
 checkAd('?campaign=outra', 'outra');
 checkAd('?utm_id=789', '789');
+checkAd('?cidade=2504009&via=mandar', 'mandar');
+checkAd('?anuncio=ig-simulador-01&via=mandar', 'ig-simulador-01');
+checkAd('?via=mandar&utm_source=ig&utm_campaign=123', 'mandar');
 
-// Quem recebe o compartilhamento deve entrar pela cidade, sem herdar o anúncio.
+// Quem recebe o compartilhamento entra pela cidade e é contado como via=mandar, sem herdar o anúncio.
 const share = page.match(/\$\('#share'\)\.addEventListener\('click',([\s\S]*?\n\})\);/);
 assert.ok(share);
 let shared;
@@ -69,10 +72,11 @@ const send = vm.runInNewContext(`(${share[1]})`, {
   todayBase: () => 0, toLocal: t => t, hhmm: String,
 });
 await send();
-assert.equal(shared, 'https://umahoraparaviver.com.br/?cidade=2504009');
+assert.equal(shared, 'https://umahoraparaviver.com.br/?cidade=2504009&via=mandar');
+assert.match(page, /<button class="share" id="share"[^>]*data-goatcounter-click="compartilhar"/);
 
 for (const search of ['', '?cidade=2504009', '?utm_source=ig&fbclid=abc&gclid=def',
-  '?anuncio=', '?anuncio=../x', '?anuncio=nome%40exemplo.com', '?anuncio=' + 'a'.repeat(65)]) {
+  '?anuncio=', '?via=', '?anuncio=../x', '?anuncio=nome%40exemplo.com', '?anuncio=' + 'a'.repeat(65)]) {
   const { settings, links } = measure(search);
   assert.equal(settings.path, '/');
   for (const { dataset } of links) {

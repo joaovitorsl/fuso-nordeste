@@ -23,7 +23,7 @@ Use um endereço diferente no campo de destino de cada anúncio. Os dois Reels p
 - [Reel do simulador](https://umahoraparaviver.com.br/?anuncio=ig-simulador-01)
 - [Reel com o passo a passo](https://umahoraparaviver.com.br/?anuncio=ig-passo-a-passo-01)
 
-Para uma nova rodada, troque `01` por `02`. Use um código público de até 64 caracteres, começando por letra ou número, com letras sem acento, números, hífens ou sublinhados. Nunca inclua dados de pessoas. Para abrir em uma cidade, acrescente, por exemplo, `&cidade=2504009`. O botão “Mandar para alguém” compartilha só a cidade, sem atribuir o acesso de quem recebeu a mensagem ao anúncio.
+Para uma nova rodada, troque `01` por `02`. Use um código público de até 64 caracteres, começando por letra ou número, com letras sem acento, números, hífens ou sublinhados. Nunca inclua dados de pessoas. Para abrir em uma cidade, acrescente, por exemplo, `&cidade=2504009`. O botão “Mandar para alguém” compartilha a cidade com `&via=mandar`, sem atribuir o acesso de quem recebeu a mensagem ao anúncio: essas visitas aparecem como `/?anuncio=mandar` e os cliques delas como `assinar/mandar`. Os toques no próprio botão aparecem no evento `compartilhar`. Para links de pessoa para pessoa (embaixadores, grupos, QR), prefira `via=` a `anuncio=`, que fica visível para quem recebe; os dois funcionam igual na medição, e `anuncio` tem prioridade.
 
 No [painel](https://umahoraparaviver.goatcounter.com/), escolha o período e filtre **Pages** pelo código, por exemplo `ig-simulador-01`. É nessa seção que aparecem as duas contagens. A seção **Campaigns** continua mostrando as campanhas identificadas pelo próprio GoatCounter.
 
