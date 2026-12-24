@@ -577,6 +577,12 @@
       "count": 690,
       "observed_at": 1798080427,
       "source": "senado"
+    },
+    {
+      "bucket": 29968411,
+      "count": 690,
+      "observed_at": 1798104704,
+      "source": "senado-via-cors.dev"
     }
   ]
 }
