@@ -715,6 +715,12 @@
       "count": 691,
       "observed_at": 1798576902,
       "source": "senado"
+    },
+    {
+      "bucket": 29976581,
+      "count": 691,
+      "observed_at": 1798594879,
+      "source": "senado"
     }
   ]
 }
